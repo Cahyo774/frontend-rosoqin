@@ -27,7 +27,7 @@ const routes = [
     path: '/home',
     name: 'Home',
     component: () => import('../views/HomePage.vue'),
-    meta: { requiresAuth: true, role: 'user' }
+    meta: { requiresAuth: true }
   },
   {
     path: '/user-dashboard',
@@ -38,7 +38,7 @@ const routes = [
   {
     path: '/product/add',
     name: 'AddProduct',
-    component: () => import('../views/user/AddProduct.vue'),
+    component: () => import('../views/User/AddProduct.vue'),
     meta: { requiresAuth: true, role: 'user' }
   },
   {
@@ -51,11 +51,31 @@ const routes = [
   // Admin Routes
   {
     path: '/admin',
-    name: 'AdminDashboard',
-    component: () => import('../views/Admin/AdminDashboard.vue'),
+    name: 'Admin',
+    component: () => import('../views/Admin/AdminLayout.vue'), // Buat layout untuk admin
     meta: { requiresAuth: true, role: 'admin' },
-    redirect: '/admin/pending-products',
+    redirect: '/admin/dashboard',
     children: [
+      {
+        path: 'dashboard',
+        name: 'AdminDashboard',
+        component: () => import('../views/Admin/AdminDashboard.vue')
+      },
+      {
+        path: 'products',
+        name: 'AdminProducts',
+        component: () => import('../views/Admin/ProductManagement.vue')
+      },
+      {
+        path: 'users',
+        name: 'UserManagement',
+        component: () => import('../views/Admin/UserManagement.vue')
+      },
+      {
+        path: 'comments',
+        name: 'CommentManagement',
+        component: () => import('../views/Admin/CommentManagement.vue')
+      },
       {
         path: 'pending-products',
         name: 'PendingProducts',
@@ -64,64 +84,46 @@ const routes = [
       {
         path: 'product/:id/process',
         name: 'ProcessProduct',
-        component: () => import('../views/admin/ProcessProduct.vue')
-      },
-      {
-        path: 'comments',
-        name: 'AdminComments',
-        component: () => import('../views/Admin/CommentManagement.vue')
+        component: () => import('../views/Admin/ProcessProduct.vue')
       }
     ]
   }
 ]
-
-
 
 const router = createRouter({
   history: createWebHistory(),
   routes
 })
 
-// Navigation Guard
-// router.beforeEach((to, from, next) => {
-//   const authStore = useAuthStore()
-  
-//   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
-//     next('/login')
-//   } else if (to.meta.role && authStore.user?.role !== to.meta.role) {
-    // Redirect berdasarkan role
-//     if (authStore.user?.role === 'admin') {
-//       next('/admin')
-//     } else {
-//       next('/user-dashboard')
-//     }
-//   } else {
-//     next()
-//   }
-// })
-
-
-
+// Navigation Guard yang Diperbaiki
 router.beforeEach((to, from, next) => {
   const authStore = useAuthStore();
 
-  // Belum login → lempar ke /login
+  // Jika route membutuhkan auth tapi belum login
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
     return next('/login');
   }
 
-  // Role tidak sesuai → redirect sesuai role
+  // Jika sudah login, redirect dari public routes
+  if (authStore.isAuthenticated && 
+      (to.path === '/login' || to.path === '/register' || to.path === '/')) {
+    if (authStore.user?.role === 'admin') {
+      return next('/admin/dashboard');
+    } else {
+      return next('/home');
+    }
+  }
+
+  // Cek role permission
   if (to.meta.role && authStore.user?.role !== to.meta.role) {
-    if (authStore.user?.role === 'admin' && to.path !== '/admin') {
-      return next('/admin');
-    } else if (authStore.user?.role === 'user' && to.path !== '/user-dashboard') {
-      return next('/user-dashboard');
+    if (authStore.user?.role === 'admin') {
+      return next('/admin/dashboard');
+    } else {
+      return next('/home');
     }
   }
 
   next();
-});
-
-
+})
 
 export default router

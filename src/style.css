@@ -66,7 +66,7 @@ hr {
 .inp input,
 .inp textarea,
 .inp select {
-  background-color: white;
+  background-color: var(--putih);
   padding: 1vh;
   border: 1px solid var(--abu-border);
   border-radius: 5vh;
@@ -94,7 +94,7 @@ hr {
 
 /* Buttons */
 .btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
@@ -129,9 +129,11 @@ hr {
 }
 
 .second {
-  background-color: white;
+  background-color: (--putih);
   border-color: var(--abu-border);
   color: var(--hitam);
+  white-space: nowrap;
+  
 }
 
 .second:hover {
@@ -162,7 +164,7 @@ hr {
   border: 0.5px solid var(--abu-border);
   border-radius: 4vh;
   padding: 2vh 2vh;
-  background-color: white;
+  /* background-color: (--putih); */
   transition: all 0.3s ease;
   height: 100%;
   display: flex;
@@ -241,7 +243,7 @@ hr {
 .card .btn {
   display: flex;
   gap: 0.5rem;
-  background-color: white;
+  background-color: (--putih);
   margin-top: 1vh;
 }
 
@@ -251,7 +253,7 @@ hr {
   padding: 1vh 2vh;
   border: 1px solid #910d18;
   background-color: var(--merah);
-  color: white;
+  color: (--putih);
   cursor: pointer;
   border-radius: 5vh;
   transition: all 0.3s ease;
@@ -263,7 +265,7 @@ hr {
   text-align: center;
   padding: 1vh 2vh;
   border: 1px solid var(--abu-border);
-  background-color: white;
+  background-color: (--putih);
   color: var(--hitam);
   cursor: pointer;
   border-radius: 5vh;
@@ -365,7 +367,7 @@ hr {
 :deep(.leaflet-control-zoom a) {
   border-radius: 0 !important;
   border: none !important;
-  background: white !important;
+  background: (--putih) !important;
   color: var(--hitam) !important;
   font-weight: bold !important;
 }
@@ -575,7 +577,7 @@ hr {
 }
 
 .coordinates-info strong {
-  background: white;
+  background: (--putih);
   padding: 2px 6px;
   border-radius: 4px;
   border: 1px solid #c8e6c9;
@@ -623,7 +625,7 @@ hr {
 
 /* Comments Section */
 .comments-section {
-  background: white;
+  background: (--putih);
   border: 0.5px solid var(--abu-border);
   border-radius: 2rem;
   padding: 2rem;
@@ -700,7 +702,7 @@ hr {
   width: 40px;
   height: 40px;
   background: var(--merah);
-  color: white;
+  color: (--putih);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -751,7 +753,7 @@ hr {
 
 /* Admin Reply */
 .admin-reply {
-  background: white;
+  background: (--putih);
   border-radius: 0.75rem;
   padding: 1rem;
   margin-top: 1rem;
@@ -847,7 +849,7 @@ hr {
 }
 
 .profile-card {
-  background: white;
+  background: (--putih);
   border: 0.5px solid var(--abu-border);
   border-radius: 4vh;
   padding: 2vh 2vh;
@@ -872,7 +874,7 @@ hr {
   width: 100px;
   height: 100px;
   background-color: var(--merah);
-  color: white;
+  color: (--putih);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -926,7 +928,7 @@ hr {
   gap: 0.5rem;
   padding: 1vh 3vh;
   border: 1px solid var(--abu-border);
-  background-color: white;
+  background-color: var(--putih);
   color: var(--hitam);
   border-radius: 5vh;
   cursor: pointer;
@@ -952,7 +954,7 @@ hr {
 }
 
 .stat-card {
-  background: white;
+  /* background: (--putih); */
   border: 0.5px solid var(--abu-border);
   border-radius: 4vh;
   padding: 2vh 2vh;
@@ -1053,7 +1055,7 @@ hr {
 .filter-btn {
   padding: 1vh 3vh;
   border: 1px solid var(--abu-border);
-  background-color: white;
+  background-color: (--putih);
   color: var(--hitam);
   border-radius: 5vh;
   cursor: pointer;
@@ -1070,7 +1072,7 @@ hr {
 .filter-btn.active {
   background-color: var(--merah);
   border-color: #910d18;
-  color: white;
+  color: (--putih);
 }
 
 .filter-btn.active:hover {
@@ -1096,7 +1098,7 @@ hr {
 }
 
 .comment-card {
-  background: white;
+  background: (--putih);
   border: 0.5px solid var(--abu-border);
   border-radius: 4vh;
   padding: 2vh 2vh;
@@ -1177,7 +1179,7 @@ hr {
   gap: 0.25rem;
   padding: 1vh 2vh;
   border: 1px solid var(--abu-border);
-  background-color: white;
+  background-color: (--putih);
   color: var(--hitam);
   border-radius: 5vh;
   cursor: pointer;
@@ -1215,7 +1217,7 @@ hr {
   padding: 1vh 3vh;
   border: 1px solid #910d18;
   background-color: var(--merah);
-  color: white;
+  color: (--putih);
   border-radius: 5vh;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -1243,7 +1245,7 @@ hr {
 }
 
 .dashboard-header {
-  background: white;
+  /* background: (--putih); */
   border-bottom: 1px solid var(--abu-border);
   padding: 2rem 2rem 1rem 2rem;
   margin-bottom: 0;
@@ -1284,18 +1286,18 @@ hr {
   margin-bottom: 0;
 }
 
-.sidebar .profile-card {
+/* .sidebar .profile-card {
   flex-direction: column;
   align-items: stretch;
   text-align: center;
   padding: 2rem;
-}
+} */
 
-.sidebar .profile-info {
+/* .sidebar .profile-info {
   flex-direction: column;
   gap: 1.5rem;
   margin-bottom: 1.5rem;
-}
+} */
 
 .user-avatar {
   display: flex;
@@ -1313,7 +1315,7 @@ hr {
 .avatar-placeholder {
   padding: 1.5vh;
   background: var(--merah);
-  color: white;
+  color: (--putih);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1321,13 +1323,13 @@ hr {
   border: 3px solid var(--abu-border);
 }
 
-.sidebar .user-details h3 {
+/* .sidebar .user-details h3 {
   margin-bottom: 0.5rem;
-}
+} */
 
-.sidebar .user-email {
+/* .sidebar .user-email {
   margin-bottom: 1.5rem;
-}
+} */
 
 .sidebar .activity-stats {
   display: grid;
@@ -1364,7 +1366,7 @@ hr {
 }
 
 .stat-card {
-  background: white;
+  /* background: (--putih); */
   border: 0.5px solid var(--abu-border);
   border-radius: 2vh;
   padding: 1.5rem;
@@ -1375,8 +1377,8 @@ hr {
 }
 
 .stat-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  /* transform: translateY(-3px); */
+  /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); */
 }
 
 .stat-icon {
@@ -1443,7 +1445,7 @@ hr {
   padding: 0.75rem 1.5rem;
   border: 1px solid #910d18;
   background-color: var(--merah);
-  color: white;
+  color: (--putih);
   border-radius: 5vh;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -1468,7 +1470,7 @@ hr {
 .filter-btn {
   padding: 0.75rem 1.5rem;
   border: 1px solid var(--abu-border);
-  background-color: white;
+  background-color: (--putih);
   color: var(--hitam);
   border-radius: 5vh;
   cursor: pointer;
@@ -1484,7 +1486,7 @@ hr {
 .filter-btn.active {
   background-color: var(--merah);
   border-color: #910d18;
-  color: white;
+  color: (--putih);
 }
 
 .filter-btn.active:hover {
@@ -1514,7 +1516,7 @@ hr {
 }
 
 .comment-card {
-  background: white;
+  background: (--putih);
   border: 0.5px solid var(--abu-border);
   border-radius: 2vh;
   padding: 1.5rem;
@@ -1538,6 +1540,35 @@ hr {
 .comment-product {
   color: var(--hitam);
   font-weight: 500;
+}
+
+/* Fix untuk layout utama */
+#app {
+  min-height: 100vh;
+}
+
+/* Pastikan html dan body memiliki height 100% */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Utility classes untuk layout */
+.flex {
+  display: flex;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.min-h-0 {
+  min-height: 0;
 }
 
 .comment-meta {
@@ -1592,7 +1623,7 @@ hr {
   gap: 0.25rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--abu-border);
-  background-color: white;
+  background-color: (--putih);
   color: var(--hitam);
   border-radius: 5vh;
   cursor: pointer;
@@ -1626,7 +1657,7 @@ hr {
   padding: 0.75rem 1.5rem;
   border: 1px solid #910d18;
   background-color: var(--merah);
-  color: white;
+  color: (--putih);
   border-radius: 5vh;
   cursor: pointer;
   transition: all 0.3s ease;

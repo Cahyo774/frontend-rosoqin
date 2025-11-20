@@ -1,35 +1,31 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { useToast } from 'vue-toastification'
 
 export const useAuthStore = defineStore('auth', () => {
+  const token = ref(localStorage.getItem('token'))
   const user = ref(JSON.parse(localStorage.getItem('user') || 'null'))
-  const token = ref(localStorage.getItem('token') || null)
-  const toast = useToast()
 
   const isAuthenticated = computed(() => !!token.value)
-  const userRole = computed(() => user.value?.role || 'user') // Default ke 'user'
-
-  const setAuth = (userData, authToken) => {
-    user.value = userData
+  
+  const login = (userData, authToken) => {
     token.value = authToken
-    localStorage.setItem('user', JSON.stringify(userData))
+    user.value = userData
     localStorage.setItem('token', authToken)
+    localStorage.setItem('user', JSON.stringify(userData))
   }
 
-  const clearAuth = () => {
-    user.value = null
+  const logout = () => {
     token.value = null
-    localStorage.removeItem('user')
+    user.value = null
     localStorage.removeItem('token')
+    localStorage.removeItem('user')
   }
 
   return {
-    user,
     token,
+    user,
     isAuthenticated,
-    userRole,
-    setAuth,
-    clearAuth
+    login,
+    logout
   }
 })

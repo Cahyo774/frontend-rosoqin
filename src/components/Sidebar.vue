@@ -2,7 +2,10 @@
   <div class="sidebar">
     <!-- Logo -->
     <div class="logo">
-      <img src="../assets/R.svg" alt="Logo" class="logo-image" />
+      <div class="brand">
+        <h1 class="judul">ROSOQIN</h1>
+        <!-- <p class="tagline">Ubah Barang Jadi Uang</p> -->
+      </div>
     </div>
 
     <!-- Navigation Menu -->
@@ -16,8 +19,9 @@
             :title="item.name"
           >
             <span class="nav-icon">
-              <HeroIcon :icon="item.icon" size="xl" />
+              <HeroIcon :icon="item.icon" size="sm" />
             </span>
+            <span class="nav-label">{{ item.name }}</span>
           </router-link>
         </li>
       </ul>
@@ -55,31 +59,32 @@ export default {
     const user = JSON.parse(localStorage.getItem('user') || '{}')
     const userRole = user.role || 'user'
 
+    // Di dalam setup() function
     const menuItems = computed(() => {
-      const baseMenu = [
-        { name: 'Home', path: '/home', icon: 'home' }
-      ]
-
       if (userRole === 'admin') {
         return [
-          ...baseMenu,
+          { name: 'Dashboard', path: '/admin/dashboard', icon: 'home' },
           { name: 'Manajemen Produk', path: '/admin/products', icon: 'shopping-bag' },
           { name: 'Kelola User', path: '/admin/users', icon: 'user' },
-          { name: 'Kelola Komentar', path: '/admin/comments', icon: 'chat-bubble' }, 
-          { name: 'Statistik', path: '/admin/stats', icon: 'chart-bar' }
+          { name: 'Kelola Komentar', path: '/admin/comments', icon: 'chat-bubble' },
+          { name: 'Produk Pending', path: '/admin/pending-products', icon: 'clock' }
         ]
       } else {
         return [
-          ...baseMenu,
-          { name: 'Dashboard Saya', path: '/user-dashboard', icon: 'chart-bar' }
+          { name: 'Home', path: '/home', icon: 'home' },
+          { name: 'Dashboard Saya', path: '/user-dashboard', icon: 'chart-bar' },
+          { name: 'Tambah Produk', path: '/product/add', icon: 'plus' }
         ]
       }
     })
 
+    // Perbaiki isActiveRoute untuk nested routes
     const isActiveRoute = (path) => {
+      // Exact match untuk home
       if (path === '/home') {
         return route.path === '/home'
       }
+      // Untuk admin routes, check jika current path dimulai dengan menu path
       return route.path.startsWith(path)
     }
 
@@ -104,22 +109,18 @@ export default {
 
 <style scoped>
 .sidebar {
-  position: fixed;
-  left: 0;
+  position: sticky;
   top: 0;
-  height: 95%;
-  width: 100px;
-  background-color: white;
-  border: 2px solid #bbbbbb;
-  border-radius: 20px;
-  padding: 2vh;
-  margin: 2vh;
+  height: 100vh;
+  width: wrap-content;
+  background-color: var(--putih);
+  border-right: 1.5px solid var(--abu);
+  padding: 1.5rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: all 0.3s ease;
-  z-index: 1000;
   gap: 2vh;
+  border: 1px solid var(--abu-border);
 }
 
 .logo {
@@ -130,9 +131,15 @@ export default {
   border-bottom: 1px solid #d4c4b0;
 }
 
-.logo-image {
-  width: 50px;
-  height: 50px;
+.brand {
+  text-align: center;
+}
+.judul {
+  color: #D00C1C;
+}
+.tagline {
+  color: #666;
+  font-size: 0.9rem;
 }
 
 .sidebar-nav {
@@ -151,7 +158,7 @@ export default {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 2vh;
+  gap: 1vh;
   align-items: center;
 }
 
@@ -164,40 +171,36 @@ export default {
 .nav-link {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
+  gap: 0.75rem;
+  width: 100%;
   text-decoration: none;
   border-radius: 12px;
   transition: all 0.3s ease;
-  border: 2px solid transparent;
-  background-color: transparent;
-}
-
-/* PERBAIKAN: Pastikan warna icon konsisten */
-.nav-link {
-  color: #D00C1C; /* Warna untuk state normal */
+  border: 1px solid var(--abu-border);
+  padding: 0.75rem 1rem;
+  color: var(--hitam);
 }
 
 .nav-link:hover {
-  background-color: rgba(208, 12, 28, 0.1);
-  border-color: #D00C1C;
-  color: #D00C1C; /* Pastikan warna tetap sama saat hover */
+  background-color: var(--abu-light);
 }
 
 .nav-link.active {
-  /* background-color: #d0ac0c1f; */
-  border-color: #D00C1C;
-  color: #D00C1C; /* Warna icon berubah putih saat active */
+  background-color: var(--merah);
+  border-color: #910d18;
+  color: white;
 }
 
-/* PERBAIKAN: Pastikan icon SVG mewarisi warna dengan benar */
 .nav-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
+  width: 24px;
+  height: 24px;
+}
+
+.nav-label {
+  font-weight: 500;
 }
 
 /* PERBAIKAN: Force SVG untuk mewarisi warna dari parent */
@@ -267,32 +270,18 @@ export default {
 
 @media (max-width: 768px) {
   .sidebar {
-    width: 100px;
+    border-right: none;
+    border-bottom: 1.5px solid var(--abu);
     height: auto;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    top: auto;
-    border-radius: 20px 20px 0 0;
-    margin: 0;
-    flex-direction: row;
-    padding: 1vh 2vh;
-  }
-
-  .logo {
-    display: none;
+    padding: 1rem;
   }
 
   .sidebar-nav ul {
-    flex-direction: row;
-    gap: 1vh;
+    gap: 0.5rem;
   }
 
-  .sidebar-footer {
-    border-top: none;
-    border-left: 1px solid #d4c4b0;
-    padding-left: 1vh;
-    padding-top: 0;
+  .quick-stats {
+    display: none;
   }
 }
 </style>
