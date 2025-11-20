@@ -271,7 +271,7 @@ hr {
   border-radius: 5vh;
   transition: all 0.3s ease;
   flex: 1;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .card .primary:hover {
@@ -912,7 +912,7 @@ hr {
 .stat-number {
   display: block;
   font-weight: bold;
-  color: var(--merah);
+  color: var(--abu-muted);
   margin-bottom: 0.25rem;
 }
 
@@ -1082,7 +1082,7 @@ hr {
 /* Products Grid */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 1.5rem;
 }
 
@@ -1494,12 +1494,6 @@ hr {
 }
 
 /* Products Grid */
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 1rem;
-}
 
 /* Comments Section */
 .comments-section {
@@ -1743,9 +1737,6 @@ html, body {
     grid-template-columns: 1fr;
   }
   
-  .products-grid {
-    grid-template-columns: 1fr;
-  }
   
   .section-header {
     flex-direction: column;
@@ -1883,10 +1874,7 @@ html, body {
   .stats-grid {
     grid-template-columns: 1fr;
   }
-  
-  .products-grid {
-    grid-template-columns: 1fr;
-  }
+
   
   .comment-header {
     flex-direction: column;

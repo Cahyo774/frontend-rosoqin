@@ -77,7 +77,7 @@ export default {
       loading="lazy"
     >
     <h2>{{ product.title || 'Judul tidak tersedia' }}</h2>
-    <p class="location">{{ getLocation() }}</p>
+    <!-- <p class="location">{{ getLocation() }}</p> -->
     <p class="description">{{ getShortDescription() }}</p>
     
     <div class="btn">

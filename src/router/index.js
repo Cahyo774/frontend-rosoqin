@@ -52,7 +52,7 @@ const routes = [
   {
     path: '/admin',
     name: 'Admin',
-    component: () => import('../views/Admin/AdminLayout.vue'), // Buat layout untuk admin
+    component: () => import('../views/Admin/AdminDashboard.vue'), 
     meta: { requiresAuth: true, role: 'admin' },
     redirect: '/admin/dashboard',
     children: [
