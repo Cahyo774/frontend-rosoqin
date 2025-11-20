@@ -42,6 +42,14 @@ const routes = [
     meta: { requiresAuth: true, role: 'user' }
   },
   {
+  path: '/user/edit-product/:id',
+  name: 'EditProduct',
+  component: () => import('../views/User/EditProduct.vue'),
+  meta: { requiresAuth: true, role: 'user' },
+  props: true
+  },
+
+  {
     path: '/product/:id',
     name: 'ProductDetail',
     component: () => import('../views/ProductDetail.vue'),

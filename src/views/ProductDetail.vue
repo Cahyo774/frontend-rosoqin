@@ -30,7 +30,7 @@
         <div class="product-info">
           <div class="product-header-info">
             <h1>{{ product.title }}</h1>
-            <div class="status-badge" :class="`status-${product.status}`">
+            <!-- <div class="status-badge" :class="`status-${product.status}`">
               <HeroIcon 
                 v-if="product.status === 'available'" 
                 icon="check" 
@@ -42,7 +42,35 @@
                 size="xs" 
               />
               {{ getStatusText(product.status) }}
-            </div>
+            </div> -->
+
+            <!-- Edit Button (Only Owner) -->
+          <div v-if="isOwner">
+            <router-link 
+              :to="`/user/edit-product/${product.id}`" 
+              class="btn primary edit-btn"
+            >
+              <HeroIcon icon="pencil-square" size="sm" />
+              Edit Produk
+            </router-link>
+          </div>
+
+<!-- Jika bukan pemilik, tetap tampilkan status seperti biasa -->
+          <div v-else class="status-badge" :class="`status-${product.status}`">
+            <HeroIcon 
+              v-if="product.status === 'available'" 
+              icon="check" 
+              size="xs"
+            />
+            <HeroIcon 
+              v-else-if="product.status === 'unavailable'" 
+              icon="x-mark" 
+              size="xs"
+            />
+            {{ getStatusText(product.status) }}
+          </div>
+
+            
           </div>
           
           <p class="description">{{ product.description }}</p>
@@ -71,6 +99,7 @@
             </div>
           </div>
 
+          
           <!-- Maps Section -->
           <div class="location-info" v-if="hasValidCoordinates">
             <h3>
@@ -279,6 +308,13 @@ export default {
 
     const newComment = ref('')
 
+    const isOwner = computed(() => {
+  if (!product.value || !authStore.user) return false;
+  return Number(product.value.user_id) === Number(authStore.user.id);
+});
+
+
+
     const userRole = computed(() => authStore.user?.role)
 
     const hasValidCoordinates = computed(() => {
@@ -352,6 +388,10 @@ export default {
         console.log('📦 Fetching product data...')
         const response = await api.get(`/produks/${route.params.id}`)
         product.value = response.data
+        console.log("Product dari API:", product.value)
+console.log("auth user:", authStore.user)
+console.log("product.user_id:", product.value?.user_id)
+
         console.log('✅ Product data loaded')
         console.log('📍 Coordinates from database:', product.value.latitude, product.value.longitude)
       } catch (error) {
@@ -458,6 +498,7 @@ export default {
       formattedLongitude,
       mapViewRef,
       mapKey,
+      isOwner,
       getImageUrl,
       handleImageError,
       refreshMapView,

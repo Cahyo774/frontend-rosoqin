@@ -9,9 +9,8 @@
 <script>
 import { computed } from 'vue'
 
-// Import semua icon yang dibutuhkan dari @heroicons/vue
+// === Outline Icons ===
 import {
-  // Outline Icons
   HomeIcon,
   UserIcon,
   ShoppingBagIcon,
@@ -30,8 +29,12 @@ import {
   ChevronRightIcon,
   ExclamationTriangleIcon,
   InformationCircleIcon,
-  MapPinIcon, 
-  
+  MapPinIcon,
+  ClockIcon
+} from '@heroicons/vue/24/outline'
+
+// === Solid Icons ===
+import {
   HomeIcon as HomeIconSolid,
   UserIcon as UserIconSolid,
   ShoppingBagIcon as ShoppingBagIconSolid,
@@ -40,11 +43,12 @@ import {
   PlusIcon as PlusIconSolid,
   PencilIcon as PencilIconSolid,
   TrashIcon as TrashIconSolid,
-  Cog6ToothIcon as Cog6ToothIconSolid,
-} from '@heroicons/vue/24/outline'
+  Cog6ToothIcon as Cog6ToothIconSolid
+} from '@heroicons/vue/24/solid'
 
 export default {
   name: 'HeroIcon',
+
   props: {
     icon: {
       type: String,
@@ -54,30 +58,37 @@ export default {
         'home', 'user', 'shopping-bag', 'chat-bubble', 'chart-bar',
         'plus', 'pencil', 'trash', 'cog', 'logout', 'eye', 'check',
         'x-mark', 'search', 'chevron-left', 'chevron-right', 'warning',
-        'info', 'map',
-        
+        'info', 'map', 'clock',
+
         // Solid Icons
-        'home-solid', 'user-solid', 'shopping-bag-solid', 'chat-bubble-solid',
-        'chart-bar-solid', 'plus-solid', 'pencil-solid', 'trash-solid', 'cog-solid'
+        'home-solid', 'user-solid', 'shopping-bag-solid',
+        'chat-bubble-solid', 'chart-bar-solid', 'plus-solid',
+        'pencil-solid', 'trash-solid', 'cog-solid'
       ].includes(value)
     },
+
     size: {
       type: String,
       default: 'md',
       validator: (value) => ['xs', 'sm', 'md', 'lg', 'xl'].includes(value)
     },
+
     color: {
       type: String,
       default: 'currentColor'
     },
+
     customClass: {
       type: String,
       default: ''
     }
   },
+
   setup(props) {
+
+    // === ICON MAP ===
     const iconMap = {
-      // Outline Icons
+      // Outline
       'home': HomeIcon,
       'user': UserIcon,
       'shopping-bag': ShoppingBagIcon,
@@ -97,8 +108,9 @@ export default {
       'warning': ExclamationTriangleIcon,
       'info': InformationCircleIcon,
       'map': MapPinIcon,
-      
-      // Solid Icons
+      'clock': ClockIcon,
+
+      // Solid
       'home-solid': HomeIconSolid,
       'user-solid': UserIconSolid,
       'shopping-bag-solid': ShoppingBagIconSolid,
@@ -107,9 +119,10 @@ export default {
       'plus-solid': PlusIconSolid,
       'pencil-solid': PencilIconSolid,
       'trash-solid': TrashIconSolid,
-      'cog-solid': Cog6ToothIconSolid,
+      'cog-solid': Cog6ToothIconSolid
     }
 
+    // === SIZE MAP ===
     const sizeMap = {
       xs: { width: '12px', height: '12px' },
       sm: { width: '16px', height: '16px' },
@@ -118,6 +131,7 @@ export default {
       xl: { width: '32px', height: '32px' }
     }
 
+    // === COLOR MAP ===
     const colorMap = {
       current: 'currentColor',
       primary: '#D00C1C',

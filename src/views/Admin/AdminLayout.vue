@@ -1,6 +1,5 @@
 <template>
   <div class="admin-layout">
-    <Sidebar />
     <main class="admin-main">
       <router-view />
     </main>
