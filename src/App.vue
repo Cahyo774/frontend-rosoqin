@@ -17,14 +17,6 @@
                 <Sidebar />
               </div>
             </div>
-            <!-- <router-link 
-              to="/product/add" 
-              class="add-product-btn"
-            >
-              + Tambah Produk
-            </router-link> -->
-            
-            <!-- Main Content Area -->
             <section class="main-content-column">
               <router-view />
             </section>

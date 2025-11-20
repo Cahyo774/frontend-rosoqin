@@ -6,15 +6,6 @@
     </div>
 
     <div class="home-content">
-      <!-- Filter Kategori -->
-      <div class="filter-section">
-        <select v-model="selectedCategory" class="category-filter">
-          <option value="">Semua Kategori</option>
-          <option v-for="category in categories" :key="category.id" :value="category.id">
-            {{ category.name }}
-          </option>
-        </select>
-      </div>
 
       <div class="main-layout">
         <!-- Feed Utama Produk -->
@@ -37,7 +28,7 @@
         </div>
 
         <!-- Highlight Testimoni -->
-        <div class="testimonials-sidebar">
+        <!-- <div class="testimonials-sidebar">
           <h2>Testimoni Positif</h2>
           <div v-if="loadingTestimonials" class="loading">Memuat testimoni...</div>
           <div v-else class="testimonials-list">
@@ -55,7 +46,7 @@
           <div v-if="!loadingTestimonials && positiveTestimonials.length === 0" class="empty-state">
             <p>Belum ada testimoni positif</p>
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
   </div>
@@ -151,7 +142,7 @@ export default {
         description: product.description,
         price: product.price,
         status: product.status,
-        image: product.photo_url, // Gunakan photo_url dari backend
+        image: product.photo_url, 
         location: product.location || "Lokasi tidak tersedia",
         user: product.user || { name: "Unknown" }
       }
@@ -166,7 +157,6 @@ export default {
     const filteredProducts = computed(() => {
       let filtered = products.value
       if (selectedCategory.value) {
-        // Sementara filter berdasarkan nama kategori karena category_id mungkin belum ada
         filtered = filtered.filter(product => 
           product.title.toLowerCase().includes(selectedCategory.value.toLowerCase())
         )
@@ -199,7 +189,7 @@ export default {
 <style scoped>
 .home-container {
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 0 100px;
 }
 
 .home-header {
@@ -235,8 +225,8 @@ export default {
 }
 
 .main-layout {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
+  /* display: grid;
+  grid-template-columns: 2fr 1fr; */
   gap: 2rem;
 }
 
@@ -283,7 +273,7 @@ export default {
 
 .testimonial-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
 }
 
 .testimonial-content p {
